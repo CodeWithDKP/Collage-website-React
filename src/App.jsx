@@ -1,5 +1,7 @@
 
 
+import { BrowserRouter, Routes, Route } from "react-router-dom";
+// Components
 import Header from "./components/Header";
 import Hero from "./components/Hero";
 import About from "./components/About";
@@ -87,14 +89,18 @@ function App() {
 
   return (
     <>
-    <Header/>
-    <Hero/>
-    <About/> 
-    <Courses/>
-    <MyProfile students={studentData}/>
-    <Testimonials/>
-    <Contact/>
-    <Footer/>
+      <BrowserRouter>
+        <Header />
+        <Routes>
+          <Route path="/" element={<Hero />} />
+          <Route path="/about" element={<About />} />
+          <Route path="/courses" element={<Courses />} />
+          <Route path="/profiles" element={<MyProfile students={studentData} />} />
+          <Route path="/testimonials" element={<Testimonials />} />
+          <Route path="/contact" element={<Contact />} />
+        </Routes>
+        <Footer />
+      </BrowserRouter>
     </>
   );
 }

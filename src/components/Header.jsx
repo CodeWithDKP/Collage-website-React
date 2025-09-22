@@ -1,13 +1,17 @@
 import logo from "../assets/logo.jpeg";
+import { Link } from "react-router-dom";
 
 function Header() {
-  const links = ["About", "Courses", "Students", "Testimonials", "Contact"];
 
-  const handleClick = (e, id) => {
-    e.preventDefault();
-    const el = document.getElementById(id.toLowerCase());
-    if (el) el.scrollIntoView({ behavior: "smooth" });
-  };
+  const links = [
+    { name: "Home", path: "/" },
+    { name: "About", path: "/about" },
+    { name: "Courses", path: "/courses" },
+    { name: "Profiles", path: "/profiles" },
+    { name: "Testimonials", path: "/testimonials" },
+    { name: "Contact", path: "/contact" }
+  ];
+
 
   return (
     <header className="header">
@@ -16,10 +20,10 @@ function Header() {
         <h1>Shatya University</h1>
       </div>
       <nav>
-        {links.map((name, i) => (
-          <a key={i} href={`#${name.toLowerCase()}`} onClick={(e) => handleClick(e, name)}>
-            {name}
-          </a>
+        {links.map((link, i) => (
+          <Link key={i} to={link.path} style={{ margin: "0 10px" }}>
+            {link.name}
+          </Link>
         ))}
       </nav>
     </header>
